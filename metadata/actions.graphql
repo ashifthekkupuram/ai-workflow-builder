@@ -1,0 +1,22 @@
+type Mutation {
+  approveStep(
+    step_run_id: uuid!
+  ): ApproveOutput
+}
+
+type Mutation {
+  triggerWorkflowRun(
+    workflow_id: uuid!
+  ): TriggerRunOutput
+}
+
+type TriggerRunOutput {
+  workflow_run_id: uuid!
+  status: String!
+}
+
+type ApproveOutput {
+  step_run_id: uuid!
+  status: String!
+}
+

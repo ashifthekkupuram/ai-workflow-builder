@@ -1,0 +1,20 @@
+actions:
+  - name: approveStep
+    definition:
+      kind: synchronous
+      handler: https://REPLACE-ME
+      forward_client_headers: true
+    comment: approveStep
+  - name: triggerWorkflowRun
+    definition:
+      kind: synchronous
+      handler: https://REPLACE-ME
+      forward_client_headers: true
+    comment: triggerWorkflowRun
+custom_types:
+  enums: []
+  input_objects: []
+  objects:
+    - name: TriggerRunOutput
+    - name: ApproveOutput
+  scalars: []

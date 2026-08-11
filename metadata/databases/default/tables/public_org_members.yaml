@@ -1,0 +1,77 @@
+table:
+  name: org_members
+  schema: public
+object_relationships:
+  - name: organization
+    using:
+      foreign_key_constraint_on: org_id
+  - name: user
+    using:
+      foreign_key_constraint_on: user_id
+insert_permissions:
+  - role: editor
+    permission:
+      check:
+        organization:
+          org_members:
+            user_id:
+              _eq: X-Hasura-User-Id
+      columns: []
+    comment: ""
+  - role: owner
+    permission:
+      check:
+        organization:
+          org_members:
+            role:
+              _in:
+                - owner
+            user_id:
+              _eq: X-Hasura-User-Id
+      columns: []
+    comment: ""
+  - role: viewer
+    permission:
+      check:
+        organization:
+          org_members:
+            user_id:
+              _eq: X-Hasura-User-Id
+      columns: []
+    comment: ""
+select_permissions:
+  - role: owner
+    permission:
+      columns: []
+      filter:
+        organization:
+          org_members:
+            user_id:
+              _eq: X-Hasura-User-Id
+    comment: ""
+update_permissions:
+  - role: owner
+    permission:
+      columns: []
+      filter: {}
+      check:
+        organization:
+          org_members:
+            role:
+              _in:
+                - owner
+            user_id:
+              _eq: X-Hasura-User-Id
+    comment: ""
+delete_permissions:
+  - role: owner
+    permission:
+      filter:
+        organization:
+          org_members:
+            role:
+              _in:
+                - owner
+            user_id:
+              _eq: X-Hasura-User-Id
+    comment: ""

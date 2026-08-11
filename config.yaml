@@ -1,0 +1,7 @@
+endpoint: https://wtmmyphhuzqjrvdjquvn.hasura.ap-south-1.nhost.run
+version: 3
+admin_secret: "{{ env.HASURA_ADMIN_SECRET }}"
+metadata_directory: metadata
+actions:
+  kind: synchronous
+  handler_webhook_baseurl: http://localhost:3000
